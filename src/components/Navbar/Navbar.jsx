@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_NAME } from '../../constants/site';
+import ChristmasBanner from '../promo/ChristmasBanner';
 import './Navbar.css';
 
 function LogoIcon() {
@@ -24,6 +25,8 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
+    <>
+    <ChristmasBanner />
     <header className="navbar">
       <div className="container navbar__inner">
         <Link to="/" className="logo" onClick={closeMenu}>
@@ -48,6 +51,16 @@ export default function Navbar() {
         <nav className={`nav${isOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           <ul className="nav__list">
             <li>
+              <Link to="/build" className="nav__link nav__link--cta" onClick={closeMenu}>
+                Build Your Website
+              </Link>
+            </li>
+            <li>
+              <Link to="/track" className="nav__link" onClick={closeMenu}>
+                Track Request
+              </Link>
+            </li>
+            <li>
               <Link to="/portfolio" className="nav__link" onClick={closeMenu}>
                 Portfolio
               </Link>
@@ -71,5 +84,6 @@ export default function Navbar() {
         </nav>
       </div>
     </header>
+    </>
   );
 }
