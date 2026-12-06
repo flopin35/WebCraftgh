@@ -5,6 +5,7 @@ import Hero from '../../components/Hero/Hero';
 import FeaturedProjects from '../../components/portfolio/FeaturedProjects';
 import WebsiteTypeCard from '../../components/WebsiteTypeCard/WebsiteTypeCard';
 import Footer from '../../components/Footer/Footer';
+import ChristmasPromo from '../../components/promo/ChristmasPromo';
 import { getWebsiteTypes, getCustomWebsite } from '../../services/templateService';
 import './Home.css';
 
@@ -37,6 +38,8 @@ export default function Home() {
 
       <main>
         <Hero />
+
+        <ChristmasPromo />
 
         <FeaturedProjects showViewAll />
 

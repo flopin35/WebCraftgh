@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_NAME } from '../../constants/site';
+import ChristmasBanner from '../promo/ChristmasBanner';
 import './Navbar.css';
 
 function LogoIcon() {
@@ -24,6 +25,8 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
+    <>
+    <ChristmasBanner />
     <header className="navbar">
       <div className="container navbar__inner">
         <Link to="/" className="logo" onClick={closeMenu}>
@@ -71,5 +74,6 @@ export default function Navbar() {
         </nav>
       </div>
     </header>
+    </>
   );
 }

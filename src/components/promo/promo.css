@@ -1,0 +1,138 @@
+.xmas-banner {
+  position: relative;
+  background: linear-gradient(90deg, #7f1d1d, #b91c1c 50%, #7f1d1d);
+  color: #fff;
+  font-size: 0.92rem;
+  text-align: center;
+  padding: 9px 44px;
+}
+.xmas-banner p { margin: 0; }
+.xmas-banner__code {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  padding: 1px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+.xmas-banner__link {
+  color: #fde68a;
+  margin-left: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.xmas-banner__close {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.xmas {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 0%, #166534 0%, #14532d 45%, #052e16 100%);
+  color: #fff;
+}
+.xmas__snow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 120px 80px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 220px 150px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 300px 40px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 360px 200px, rgba(255, 255, 255, 0.8), transparent);
+  background-size: 400px 260px;
+  opacity: 0.55;
+  animation: xmas-snow 18s linear infinite;
+  pointer-events: none;
+}
+@keyframes xmas-snow {
+  from { background-position: 0 0; }
+  to { background-position: 80px 520px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas__snow { animation: none; }
+}
+.xmas__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.xmas__label {
+  display: inline-block;
+  background: rgba(253, 230, 138, 0.15);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.xmas__title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 16px 0 12px;
+}
+.xmas__title span { color: #fca5a5; }
+.xmas__text { color: rgba(255, 255, 255, 0.86); font-size: 1.05rem; max-width: 560px; }
+.xmas__code-row { display: flex; gap: 10px; align-items: center; margin: 22px 0 6px; flex-wrap: wrap; }
+.xmas__code {
+  font-family: ui-monospace, monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border: 2px dashed #fde68a;
+  color: #fde68a;
+  padding: 6px 16px;
+  border-radius: 8px;
+}
+.xmas__copy {
+  background: #fde68a;
+  color: #14532d;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.xmas__how { font-size: 0.88rem; color: rgba(255, 255, 255, 0.75); }
+.xmas__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.xmas__btn { background: #dc2626; color: #fff; border: 2px solid #dc2626; }
+.xmas__btn:hover { background: #b91c1c; border-color: #b91c1c; }
+.xmas__btn--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.7); }
+.xmas__btn--ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.xmas__terms { margin-top: 18px; font-size: 0.78rem; color: rgba(255, 255, 255, 0.6); max-width: 560px; }
+.xmas__countdown {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 28px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+.xmas__count-label { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; color: #fde68a; }
+.xmas__count { display: flex; justify-content: center; gap: 16px; margin-top: 12px; }
+.xmas__count div { background: #fff; color: #14532d; border-radius: 14px; padding: 14px 18px; min-width: 96px; }
+.xmas__count strong { display: block; font-size: 2.4rem; line-height: 1; }
+.xmas__count span { font-size: 0.8rem; text-transform: uppercase; color: #6b7280; }
+.xmas__tree { display: block; font-size: 4rem; margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .xmas__inner { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 480px) {
+  .xmas-banner { font-size: 0.84rem; padding: 8px 40px 8px 12px; }
+  .xmas-banner__link { display: inline-block; margin-left: 4px; }
+  .xmas__actions .btn { width: 100%; text-align: center; }
+}
