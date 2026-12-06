@@ -3,7 +3,7 @@
  * and disappear on their own after `endsAt`.
  */
 export const CHRISTMAS_PROMO = {
-  code: 'XMAS15',
+  code: 'MERRY15',
   discountPercent: 15,
   headline: 'Christmas Website Sale',
   // Shown only between these dates (local time).
