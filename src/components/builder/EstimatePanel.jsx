@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatCedis } from '../../utils/builderPricing';
+import { CHRISTMAS_PROMO, isPromoActive } from '../../constants/promo';
 import { EstimateBreakdown } from './steps/FinalSteps';
 
 export default function EstimatePanel({ pricing, budget, onApplySuggestion, compact = false }) {
@@ -23,6 +24,11 @@ export default function EstimatePanel({ pricing, budget, onApplySuggestion, comp
       <div className="bld-est__bar" role="progressbar" aria-valuenow={used} aria-valuemin={0} aria-valuemax={100} aria-label="Budget used">
         <span style={{ width: `${used}%` }} />
       </div>
+      {isPromoActive() && pricing.estimate > 0 && (
+        <p className="bld-est__promo">
+          🎄 Code {CHRISTMAS_PROMO.code}: about {formatCedis(pricing.estimate * (1 - CHRISTMAS_PROMO.discountPercent / 100))} after {CHRISTMAS_PROMO.discountPercent}% off
+        </p>
+      )}
       <p className="bld-est__remaining">
         {overBudget ? <>⚠ {formatCedis(overBy)} over budget</> : <>{formatCedis(remaining)} remaining</>}
         {pricing.needsManualReview && <span className="bld-est__flag"> · some items need review</span>}

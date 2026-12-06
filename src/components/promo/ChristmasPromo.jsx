@@ -48,13 +48,13 @@ export default function ChristmasPromo() {
               {copied ? 'Copied!' : 'Copy code'}
             </button>
           </div>
-          <p className="xmas__how">Add the code in the notes of your request and we'll apply it to your quote.</p>
+          <p className="xmas__how">In the website builder the discount is added automatically. For template or custom requests, add the code in your notes and we'll apply it to your quote.</p>
           <div className="xmas__actions">
-            <Link to="/request" className="btn btn--lg xmas__btn">
-              Choose a template
+            <Link to="/build" className="btn btn--lg xmas__btn">
+              Build your website
             </Link>
-            <Link to="/custom-request" className="btn btn--lg xmas__btn xmas__btn--ghost">
-              Request a custom website
+            <Link to="/request" className="btn btn--lg xmas__btn xmas__btn--ghost">
+              Choose a template
             </Link>
           </div>
           <p className="xmas__terms">{CHRISTMAS_PROMO.terms}</p>

@@ -17,6 +17,7 @@ import { getFriendlyErrorMessage, logError } from '../utils/errors';
 import { withTimeout } from '../utils/requestTimeout';
 import { getFromStorage, saveToStorage } from '../utils/storage';
 import { isAllowedUploadFile, resolveUploadContentType } from '../utils/uploadValidation';
+import { CHRISTMAS_PROMO, isPromoActive } from '../constants/promo';
 
 export const PRIVACY_NOTICE_VERSION = '2026-10';
 export const REFERENCE_PATTERN = /^(WB|CE)-[A-Z0-9]{8}$/;
@@ -144,7 +145,10 @@ export async function submitBuilderRequest({ state, uploads, priceList }) {
     };
 
     const { uploadedFiles, warnings } = await withTimeout(uploadFiles(receiptId, uploads), 60000, 'File upload timed out. Please try again.');
-    const brief = buildBriefText({ receiptId, spec, estimate, customer, missingContent }).slice(0, 20000);
+    const promoLine = isPromoActive()
+      ? `\n\nPROMO: ${CHRISTMAS_PROMO.code} — ${CHRISTMAS_PROMO.discountPercent}% off the build price (≈ GH₵${Math.round(estimate.amount * (1 - CHRISTMAS_PROMO.discountPercent / 100)).toLocaleString('en-GH')} after discount)`
+      : '';
+    const brief = `${buildBriefText({ receiptId, spec, estimate, customer, missingContent })}${promoLine}`.slice(0, 20000);
 
     const payload = {
       receiptId,

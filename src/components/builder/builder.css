@@ -830,3 +830,13 @@ textarea.bld-field__input { resize: vertical; }
 .pv-site {
   transform-origin: top left;
 }
+
+.bld-est__promo {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+.bld-mobilebar .bld-est__promo { display: none; }
